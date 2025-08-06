@@ -1,0 +1,10 @@
+{
+  "selectedBackground": "1754079089404-polor.png",
+  "backupsCreated": true,
+  "activeCrosshair": "redcross.png",
+  "fpsLimit": 144,
+  "currentResolution": {
+    "x": 1440,
+    "y": 1080
+  }
+}

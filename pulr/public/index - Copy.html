@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Fortnite Launcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: #888;
+            font-size: 13px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #111;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 4px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 8px 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+            font-size: 13px;
+        }
+        
+        .tab:hover {
+            background: #222;
+        }
+        
+        .tab.active {
+            background: #333;
+            color: #fff;
+        }
+        
+        .section {
+            display: none;
+            background: #111;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: #222;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #333;
+        }
+        
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background: #eee;
+        }
+        
+        .launch-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .launch-btn:hover {
+            background: #eee;
+        }
+        
+        .bg-item {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        
+        .bg-item:hover {
+            border-color: #555;
+        }
+        
+        .bg-item.selected {
+            border-color: #fff;
+            background: #222;
+        }
+        
+        .upload-area {
+            border: 2px dashed #444;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            margin: 15px 0;
+            transition: border-color 0.2s;
+        }
+        
+        .upload-area:hover {
+            border-color: #666;
+        }
+        
+        .resolution-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: end;
+        }
+        
+        .resolution-row > div {
+            flex: 1;
+        }
+        
+        .resolution-row label {
+            display: block;
+            margin-bottom: 4px;
+            color: #ccc;
+            font-size: 12px;
+        }
+        
+        .resolution-row input {
+            width: 100%;
+            padding: 6px 8px;
+            background: #1a1a1a;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: white;
+            font-size: 13px;
+        }
+        
+        .presets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        
+        .preset-btn {
+            padding: 6px 10px;
+            font-size: 11px;
+            background: #1a1a1a;
+        }
+        
+        .launch-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1px solid #666;
+            border-radius: 2px;
+            position: relative;
+            background: #1a1a1a;
+        }
+        
+        .checkbox.checked {
+            background: #fff;
+            border-color: #fff;
+        }
+        
+        .checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .status {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: #000;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 12px;
+            color: #ccc;
+        }
+        
+        .progress {
+            width: 100%;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .current-res {
+            color: #888;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .backgrounds-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .backgrounds-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .backgrounds-list::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        .backgrounds-list::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Fortnite Launcher</h1>
+            <p>Lightweight Performance Tool</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('backgrounds')">Backgrounds</div>
+            <div class="tab" onclick="showTab('settings')">Settings</div>
+            <div class="tab" onclick="showTab('crosshairs')">Crosshairs</div>
+            <div class="tab" onclick="showTab('launch')">Launch</div>
+        </div>
+        
+        <!-- Backgrounds -->
+        <div id="backgrounds" class="section active">
+            <h3>Background Manager</h3>
+            
+            <div class="controls">
+                <button onclick="loadBgs()">Load</button>
+                <button onclick="createBackup()">Backup</button>
+                <button class="btn-primary" onclick="applyBg()">Apply Selected</button>
+            </div>
+            
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div>📁 Click to add background image</div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            
+            <div class="backgrounds-list" id="backgroundsList"></div>
+        </div>
+        
+        <!-- Crosshairs -->
+        <div id="crosshairs" class="section">
+            <h3>Custom Crosshairs</h3>
+            
+            <div class="controls">
+                <button onclick="openCrosshairOverlay()" class="btn-primary">🎯 Open Crosshair Overlay</button>
+                <button onclick="loadCrosshairs()">Refresh</button>
+            </div>
+            
+            <div style="margin: 15px 0; padding: 10px; background: #1a1a1a; border-radius: 4px; font-size: 12px; color: #ccc;">
+                📁 Drop crosshair images (.png, .jpg, .gif) into the <strong>crosshairs</strong> folder, or upload them through the overlay controls.
+            </div>
+            
+            <div class="backgrounds-list" id="crosshairsList"></div>
+        </div>
+        
+        <!-- Settings -->
+        <div id="settings" class="section">
+            <h3>Stretch Resolution</h3>
+            
+            <div class="resolution-row">
+                <div>
+                    <label>Width</label>
+                    <input type="number" id="resX" placeholder="1600" min="640">
+                </div>
+                <div>
+                    <label>Height</label>
+                    <input type="number" id="resY" placeholder="1080" min="480">
+                </div>
+                <button onclick="applyResolution()" class="btn-primary">Apply</button>
+            </div>
+            
+            <div class="presets">
+                <button class="preset-btn" onclick="setResolution(1440, 1080)">1440x1080</button>
+                <button class="preset-btn" onclick="setResolution(1600, 1080)">1600x1080</button>
+                <button class="preset-btn" onclick="setResolution(1750, 1080)">1750x1080</button>
+                <button class="preset-btn" onclick="setResolution(1920, 1080)">1920x1080</button>
+            </div>
+            
+            <div class="current-res" id="currentRes">Current: Loading...</div>
+        </div>
+        
+        <!-- Launch -->
+        <div id="launch" class="section">
+            <h3>Launch Game</h3>
+            
+            <button class="launch-btn" onclick="launch()">🚀 LAUNCH FORTNITE</button>
+            
+            <div class="launch-options">
+                <div class="checkbox-container" onclick="toggleCheckbox('optimizeCheck')">
+                    <div class="checkbox checked" id="optimizeCheck"></div>
+                    <span>Optimize</span>
+                </div>
+                <div class="checkbox-container" onclick="toggleCheckbox('customUICheck')">
+                    <div class="checkbox" id="customUICheck"></div>
+                    <span>Custom UI</span>
+                </div>
+            </div>
+            
+            <div class="progress" id="progress" style="display: none;">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="status" id="status">Ready</div>
+
+    <script>
+        let selected = null;
+        let runOptimizations = true;
+        let customUI = false;
+        
+        function updateStatus(msg) {
+            document.getElementById('status').textContent = msg;
+        }
+        
+        function showProgress(percent) {
+            const progress = document.getElementById('progress');
+            const fill = document.getElementById('progressFill');
+            progress.style.display = 'block';
+            fill.style.width = percent + '%';
+        }
+        
+        function hideProgress() {
+            document.getElementById('progress').style.display = 'none';
+        }
+        
+        function showTab(tabName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheckbox(id) {
+            const checkbox = document.getElementById(id);
+            const isChecked = checkbox.classList.contains('checked');
+            
+            checkbox.classList.toggle('checked');
+            
+            if (id === 'optimizeCheck') {
+                runOptimizations = !isChecked;
+            } else if (id === 'customUICheck') {
+                customUI = !isChecked;
+            }
+        }
+        
+        // Background functions
+        async function loadBgs() {
+            try {
+                const response = await fetch('/api/backgrounds');
+                const bgs = await response.json();
+                
+                const container = document.getElementById('backgroundsList');
+                container.innerHTML = '';
+                
+                bgs.forEach(bg => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-item';
+                    div.textContent = bg.displayName;
+                    div.onclick = () => {
+                        document.querySelectorAll('.bg-item').forEach(item => item.classList.remove('selected'));
+                        div.classList.add('selected');
+                        selected = bg.name;
+                        updateStatus('Selected: ' + bg.name);
+                    };
+                    container.appendChild(div);
+                });
+                
+                updateStatus('Loaded ' + bgs.length + ' backgrounds');
+            } catch (error) {
+                updateStatus('Error loading backgrounds');
+            }
+        }
+        
+        async function createBackup() {
+            try {
+                updateStatus('Creating backup...');
+                showProgress(50);
+                const response = await fetch('/api/create-backups', { method: 'POST' });
+                const result = await response.json();
+                showProgress(100);
+                updateStatus(result.message || 'Backup created');
+                setTimeout(hideProgress, 1000);
+            } catch (error) {
+                updateStatus('Backup failed');
+                hideProgress();
+            }
+        }
+        
+        async function applyBg() {
+            if (!selected) {
+                alert('Select a background first');
+                return;
+            }
+            
+            try {
+                updateStatus('Applying background...');
+                showProgress(50);
+                const response = await fetch('/api/apply-background', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ backgroundName: selected })
+                });
+                const result = await response.json();
+                showProgress(100);
+                updateStatus(result.message || 'Applied');
+                setTimeout(hideProgress, 1000);
+            } catch (error) {
+                updateStatus('Apply failed');
+                hideProgress();
+            }
+        }
+        
+        // Resolution functions
+        async function loadCurrentResolution() {
+            try {
+                const response = await fetch('/api/resolution');
+                const resolution = await response.json();
+                
+                document.getElementById('resX').value = resolution.x;
+                document.getElementById('resY').value = resolution.y;
+                
+                const ratio = (resolution.x / resolution.y).toFixed(2);
+                document.getElementById('currentRes').textContent = `Current: ${resolution.x}x${resolution.y} (${ratio}:1)`;
+            } catch (error) {
+                document.getElementById('currentRes').textContent = 'Current: Error loading';
+            }
+        }
+        
+        function setResolution(x, y) {
+            document.getElementById('resX').value = x;
+            document.getElementById('resY').value = y;
+            updateStatus(`Set resolution to ${x}x${y}`);
+        }
+        
+        async function applyResolution() {
+            const x = parseInt(document.getElementById('resX').value);
+            const y = parseInt(document.getElementById('resY').value);
+            
+            if (!x || !y || x < 640 || y < 480) {
+                alert('Invalid resolution values');
+                return;
+            }
+            
+            try {
+                updateStatus('Applying resolution...');
+                showProgress(50);
+                
+                const response = await fetch('/api/apply-resolution', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ x, y })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showProgress(100);
+                    updateStatus(`Applied ${x}x${y}`);
+                    loadCurrentResolution();
+                } else {
+                    throw new Error(result.error);
+                }
+                
+                setTimeout(hideProgress, 1000);
+                
+            } catch (error) {
+                updateStatus('Failed to apply resolution');
+                hideProgress();
+            }
+        }
+        
+        async function launch() {
+            try {
+                updateStatus('Launching...');
+                showProgress(25);
+                
+                const response = await fetch('/api/launch-fortnite', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        runOptimizations: runOptimizations,
+                        customUI: customUI
+                    })
+                });
+                
+                showProgress(100);
+                updateStatus('Fortnite launched!');
+                setTimeout(hideProgress, 2000);
+            } catch (error) {
+                updateStatus('Launch failed');
+                hideProgress();
+            }
+        }
+        
+        document.getElementById('fileInput').addEventListener('change', async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file');
+                return;
+            }
+            
+            try {
+                updateStatus('Uploading...');
+                showProgress(25);
+                
+                const formData = new FormData();
+                formData.append('background', file);
+                
+                const response = await fetch('/api/upload-background', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    showProgress(100);
+                    updateStatus('Uploaded successfully');
+                    loadBgs();
+                } else {
+                    throw new Error('Upload failed');
+                }
+                
+                setTimeout(hideProgress, 1000);
+                
+            } catch (error) {
+                updateStatus('Upload failed');
+                hideProgress();
+            }
+        });
+        
+        // Crosshair functions
+        async function loadCrosshairs() {
+            try {
+                const response = await fetch('/api/crosshairs');
+                const crosshairs = await response.json();
+                
+                const container = document.getElementById('crosshairsList');
+                container.innerHTML = '';
+                
+                if (crosshairs.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No crosshairs found. Add some to the crosshairs folder!</div>';
+                    return;
+                }
+                
+                crosshairs.forEach(crosshair => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-item';
+                    div.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <img src="${crosshair.path}" style="width: 24px; height: 24px; image-rendering: pixelated;">
+                            <span>${crosshair.displayName}</span>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+                
+                updateStatus('Loaded ' + crosshairs.length + ' crosshairs');
+            } catch (error) {
+                updateStatus('Error loading crosshairs');
+            }
+        }
+        
+        function openCrosshairOverlay() {
+            const overlay = window.open('/crosshair-overlay', 'CrosshairOverlay', 
+                'width=400,height=300,top=100,left=100,resizable=yes,scrollbars=no,toolbar=no,menubar=no,location=no,status=no');
+            
+            if (overlay) {
+                updateStatus('Crosshair overlay opened');
+            } else {
+                alert('Failed to open crosshair overlay. Please allow popups for this site.');
+            }
+        }
+        
+        window.onload = function() {
+            updateStatus('Ready');
+            loadBgs();
+            loadCurrentResolution();
+            loadCrosshairs();
+        };
+    </script>
+</body>
+</html>

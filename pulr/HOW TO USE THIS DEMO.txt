@@ -1,0 +1,20 @@
+yoooo this is a demo, currently the crosshair dont work in fullscreen, so that means the crosshair and the stretchbed res wont work at the same time, no biggie, just pick one or the other
+
+
+
+
+
+
+- How to use 
+
+1. downolaod node js
+
+2. go to command prompt 
+
+3. type "cd (the path to this folder)" 
+
+4. type "npm install"
+
+5. type npm start
+
+6. u it should open panel.
